@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kapptur - Tráfego Pago e Gestão de Redes Sociais</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #030712;
+            --bg-surface: #0b1329;
+            --accent-blue: #2563eb;
+            --accent-blue-hover: #1d4ed8;
+            --accent-gold: #fbbf24;
+            --text-primary: #f9fafb;
+            --text-secondary: #9ca3af;
+            --border-color: #1e293b;
+            --alert-color: #ef4444;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .highlight { color: var(--accent-blue); }
+        .gold { color: var(--accent-gold); }
+
+        .icon {
+            width: 1.2em;
+            height: 1.2em;
+            display: inline-block;
+            vertical-align: middle;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* Header */
+        header {
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border-color);
+            background: rgba(3, 7, 18, 0.85);
+            backdrop-filter: blur(16px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 800;
+            font-size: 22px;
+            color: #fff;
+            letter-spacing: 0.5px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            background: linear-gradient(135deg, var(--accent-blue), #3b82f6);
+            border-radius: 10px;
+            height: 38px;
+            width: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background-color: var(--accent-blue);
+            color: #ffffff;
+            padding: 18px 36px;
+            border-radius: 14px;
+            font-weight: 700;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            text-decoration: none;
+            font-size: 16px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(37, 99, 235, 0.2);
+        }
+
+        .btn:hover {
+            background-color: var(--accent-blue-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(37, 99, 235, 0.35);
+        }
+
+        .btn-icon {
+            width: 48px;
+            height: 48px;
+            padding: 0;
+            border-radius: 50%;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            color: var(--accent-blue);
+        }
+        
+        .btn-icon:hover {
+            background-color: var(--accent-blue);
+            color: #fff;
+        }
+
+        /* Section Global */
+        section { padding: 90px 0; position: relative; }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .section-header h2 {
+            font-size: 38px;
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .section-header p {
+            color: var(--text-secondary);
+            font-size: 18px;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 190px 0 90px 0;
+            background: radial-gradient(circle at 10% 30%, rgba(37, 99, 235, 0.08) 0%, transparent 60%);
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            line-height: 1.2;
+            margin-bottom: 24px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: var(--text-secondary);
+            margin-bottom: 36px;
+            max-width: 750px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Seção de Dores Diretas */
+        .pain-container {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 50px;
+        }
+
+        .pain-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .pain-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .pain-list li {
+            position: relative;
+            padding-left: 36px;
+            font-size: 16px;
+            color: #e5e7eb;
+        }
+
+        .pain-list li .icon {
+            position: absolute;
+            left: 0;
+            top: 2px;
+            color: var(--alert-color);
+        }
+
+        /* O que fazemos / Entregáveis */
+        .services-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .service-box {
+            background: rgba(11, 19, 41, 0.5);
+            border: 1px solid var(--border-color);
+            padding: 40px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .service-box:hover {
+            border-color: var(--accent-blue);
+            background: var(--bg-surface);
+        }
+
+        .service-box h3 {
+            font-size: 24px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .service-box h3 .icon {
+            color: var(--accent-blue);
+        }
+
+        .service-box ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .service-box ul li {
+            font-size: 15px;
+            color: var(--text-secondary);
+            position: relative;
+            padding-left: 24px;
+        }
+
+        .service-box ul li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--accent-gold);
+            font-weight: bold;
+        }
+
+        /* Nichos Atendidos */
+        .niches-tag-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .niche-tag {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 12px 22px;
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        /* Marcas */
+        .brands-section-wrapper {
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            padding: 50px 0;
+            background: rgba(11, 19, 41, 0.2);
+        }
+
+        .brands-title {
+            text-align: center;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+        }
+
+        .brands-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            opacity: 0.6;
+        }
+
+        .brand-logo {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 22px;
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: 1.5px;
+        }
+
+        /* Dashboard */
+        .metrics-card {
+            background: linear-gradient(135deg, var(--bg-surface) 0%, #030712 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .metrics-content { max-width: 600px; }
+        .metrics-content h3 { font-size: 28px; margin-bottom: 14px; }
+        .metrics-content p { color: var(--text-secondary); font-size: 16px; }
+
+        .metric-badge {
+            background: rgba(37, 99, 235, 0.1);
+            border: 1px solid rgba(37, 99, 235, 0.2);
+            padding: 24px 40px;
+            border-radius: 20px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .metric-badge .value {
+            font-size: 64px;
+            font-weight: 800;
+            color: var(--accent-blue);
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .metric-badge .label {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #fff;
+        }
+
+        /* Comparativo */
+        .matrix-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .matrix-item {
+            padding: 32px;
+            border-radius: 16px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+        }
+
+        .matrix-item.old { border-left: 4px solid var(--alert-color); }
+        .matrix-item.new { border-left: 4px solid var(--accent-blue); }
+        .matrix-item h3 { font-size: 20px; margin-bottom: 12px; }
+        .matrix-item.old h3 { color: var(--alert-color); }
+        .matrix-item.new h3 { color: var(--accent-blue); }
+        .matrix-item p { color: var(--text-secondary); font-size: 15px; }
+
+        /* CTA */
+        .cta-dark {
+            background: linear-gradient(180deg, transparent 0%, rgba(37, 99, 235, 0.05) 100%);
+            text-align: center;
+            padding: 100px 0;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .cta-dark h2 { font-size: 44px; margin-bottom: 20px; }
+        .cta-dark p { color: var(--text-secondary); font-size: 19px; max-width: 650px; margin: 0 auto 40px auto; }
+
+        footer {
+            background: #020617;
+            padding: 32px 0;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        /* RESPONSIVIDADE */
+        @media (max-width: 1024px) {
+            .services-layout { grid-template-columns: 1fr; }
+            .pain-grid { grid-template-columns: 1fr; }
+            .metrics-card { flex-direction: column; text-align: center; padding: 40px; }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 36px !important; }
+            h2 { font-size: 28px !important; }
+            section { padding: 60px 0; }
+            .pain-container { padding: 30px; }
+            .matrix-grid { grid-template-columns: 1fr; }
+            .brands-flex { justify-content: center; gap: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-wrapper">
+            <a href="#" class="logo">
+                <div class="logo-icon">K</div>
+                <div class="logo-text">KAPPTUR</div>
+            </a>
+            <a href="https://api.whatsapp.com/send/?phone=554797401083&text&type=phone_number&app_absent=0&utm_source=ig" class="btn btn-icon" aria-label="WhatsApp">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 20l1.1-5.4A8.5 8.5 0 1 1 21 11.5Z"></path><path d="M8.5 9.5c0 3.5 2.5 6 6 6"></path></svg>
+            </a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Coloque anúncios da sua loja no ar e <span class="highlight">receba contatos de clientes diariamente.</span></h1>
+            <p>Nós criamos, configuramos e gerenciamos suas campanhas de anúncios patrocinados no Instagram e Google, além de cuidar das postagens do seu perfil para atrair pessoas prontas para comprar.</p>
+            <a href="https://api.whatsapp.com/send/?phone=554797401083&text&type=phone_number&app_absent=0&utm_source=ig" class="btn">
+                Quero atrair mais clientes
+                <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+            </a>
+        </div>
+    </section>
+
+    <div class="brands-section-wrapper">
+        <div class="container">
+            <div class="brands-title">Marcas que já atendemos no mercado</div>
+            <div class="brands-flex">
+                <div class="brand-logo">COLCCI</div>
+                <div class="brand-logo">FORUM</div>
+                <div class="brand-logo">AREZZO</div>
+                <div class="brand-logo">SANTA LOLLA</div>
+                <div class="brand-logo">AMOVACINAS</div>
+                <div class="brand-logo">RAPHAELLA BOOZ</div>
+            </div>
+        </div>
+    </div>
+
+    <section>
+        <div class="container">
+            <div class="pain-container">
+                <div class="pain-grid">
+                    <div>
+                        <h2 style="font-size: 34px; margin-bottom: 20px;">Qual dessas situações está travando as <span class="gold">suas vendas hoje?</span></h2>
+                        <p style="color: var(--text-secondary); font-size: 16px;">Se a sua empresa não está vendendo o quanto deveria na internet, a culpa geralmente está em um desses três problemas diários:</p>
+                    </div>
+                    <div>
+                        <ul class="pain-list">
+                            <li><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg> Você tenta fazer anúncios por conta própria, mas o dinheiro some e ninguém te chama no WhatsApp.</li>
+                            <li><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg> Seu perfil passa dias sem nenhuma postagem nova porque você não tem tempo para criar artes ou gravar vídeos.</li>
+                            <li><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg> Você depende apenas de indicação e do movimento orgânico de rua, sem saber se vai fechar o mês no azul.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="background: #060b18;">
+        <div class="container">
+            <div class="section-header">
+                <h2>O que nós fazemos e entregamos na prática</h2>
+                <p>Cuidamos de toda a parte técnica e criativa do seu marketing digital para você focar apenas em atender e vender.</p>
+            </div>
+            <div class="services-layout">
+                <div class="service-box">
+                    <h3><svg class="icon" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg> 1. Tráfego Pago (Anúncios)</h3>
+                    <p>Criamos e gerenciamos campanhas patrocinadas no Instagram, Facebook e Google Ads.</p>
+                    <ul>
+                        <li>Configuração técnica completa de contas de anúncios.</li>
+                        <li>Segmentação para mostrar seus produtos apenas para quem mora na sua região e tem potencial de compra.</li>
+                        <li>Criação de anúncios direcionados direto para o seu WhatsApp ou site.</li>
+                    </ul>
+                </div>
+                <div class="service-box">
+                    <h3><svg class="icon" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg> 2. Gestão de Redes Sociais</h3>
+                    <p>Cuidamos da movimentação e do visual do seu perfil para transmitir confiança aos clientes.</p>
+                    <ul>
+                        <li>Planejamento de conteúdo semanal focado em expor seus diferenciais.</li>
+                        <li>Criação de artes profissionais e edição de vídeos para os formatos Reels e Stories.</li>
+                        <li>Organização do perfil (biografia correta, destaques organizados e links de contato).</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="section-header">
+                <h2>Setores comerciais que atendemos e validamos</h2>
+            </div>
+            <div class="niches-tag-wrapper">
+                <div class="niche-tag">Moda Feminina</div>
+                <div class="niche-tag">Calçados</div>
+                <div class="niche-tag">Franquias</div>
+                <div class="niche-tag">Delivery</div>
+                <div class="niche-tag">Pizzarias</div>
+                <div class="niche-tag">Acessórios</div>
+                <div class="niche-tag">Moda Fitness</div>
+                <div class="niche-tag">Estética</div>
+                <div class="niche-tag">Salões de Beleza</div>
+                <div class="niche-tag">Óticas</div>
+                <div class="niche-tag">Decoração</div>
+                <div class="niche-tag">Odontologia</div>
+                <div class="niche-tag">Pet Shops</div>
+                <div class="niche-tag">Eletrônicos</div>
+                <div class="niche-tag">Suplementos</div>
+                <div class="niche-tag">Imobiliárias</div>
+                <div class="niche-tag">Academias</div>
+                <div class="niche-tag">Móveis</div>
+                <div class="niche-tag">Presentes</div>
+                <div class="niche-tag">Clínicas Médicas</div>
+            </div>
+        </div>
+    </section>
+
+    <section style="background: #060b18;">
+        <div class="container">
+            <div class="metrics-card">
+                <div class="metrics-content">
+                    <h3>Painel de Acompanhamento em Tempo Real</h3>
+                    <p>Você não precisa esperar o fim do mês para receber um PDF que mal dá para entender. Nós entregamos um link exclusivo onde você consegue ver, a qualquer hora do dia ou da noite, quantas pessoas clicaram nos anúncios, quantas chegaram no seu WhatsApp e o valor exato investido.</p>
+                </div>
+                <div class="metric-badge">
+                    <div class="value">24h</div>
+                    <div class="label">Painel Aberto</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="section-header">
+                <h2>O que muda ao trabalhar com a Kapptur?</h2>
+            </div>
+            <div class="matrix-grid">
+                <div class="matrix-item old">
+                    <h3>Como você faz hoje</h3>
+                    <p>Posta quando sobra tempo, faz anúncios apertando o botão "impulsionar" do Instagram sem critério e fica torcendo para que os clientes vejam suas publicações de forma orgânica.</p>
+                </div>
+                <div class="matrix-item new">
+                    <h3>Com a nossa estrutura</h3>
+                    <p>Anúncios segmentados rodando sem parar para o público certo, perfil atualizado com constância e relatórios claros direto no seu celular para saber exatamente de onde vêm as vendas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-dark">
+        <div class="container">
+            <h2>Quer ver como aplicar essa estrutura na sua empresa?</h2>
+            <p>Clique no botão abaixo, fale conosco pelo WhatsApp e saiba como podemos tirar os seus anúncios do zero e organizar o seu perfil comercial.</p>
+            <a href="https://api.whatsapp.com/send/?phone=554797401083&text&type=phone_number&app_absent=0&utm_source=ig" class="btn">
+                Chamar no WhatsApp
+                <svg class="icon" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 20l1.1-5.4A8.5 8.5 0 1 1 21 11.5Z"></path><path d="M8.5 9.5c0 3.5 2.5 6 6 6"></path></svg>
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Kapptur Digital. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
